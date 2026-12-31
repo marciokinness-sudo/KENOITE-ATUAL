@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ke Noite (kenoite.com.br) - Portal oficial de shows, eventos, vida noturna e cobertura fotográfica por @kinnessbornfoto.">
+  <meta name="theme-color" content="#07070a">
+  <link rel="canonical" href="https://www.kenoite.com.br/">
+  <title>Ke Noite | kenoite.com.br - Brasil em Shows & Vida Noturna</title>
+  <style>
+    :root {
+      --bg-body: #07070a;
+      --bg-surface: #111118;
+      --bg-surface-hover: #181822;
+      --primary: #ff0055;
+      --secondary: #7928ca;
+      --glow: rgba(255, 0, 85, 0.35);
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --border: #242433;
+      --success: #10b981;
+      --netlify: #00c7b7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+
+    /* BARRA SUPERIOR DE STATUS ONLINE */
+    .status-strip {
+      background: #0d0d14;
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.5rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .dot.offline {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+
+    .publish-trigger {
+      background: rgba(0, 199, 183, 0.14);
+      border: 1px solid rgba(0, 199, 183, 0.45);
+      color: var(--netlify);
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .publish-trigger:hover {
+      background: var(--netlify);
+      color: #07070a;
+    }
+
+    /* HEADER & NAVEGAÇÃO */
+    header {
+      background: rgba(11, 11, 16, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-wrapper {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo-svg {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--glow);
+      flex-shrink: 0;
+    }
+
+    .logo-title h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .logo-title span {
+      font-size: 0.72rem;
+      color: #ff4d88;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      background: var(--bg-surface);
+      border-color: var(--border);
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 4px 14px var(--glow);
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BANNER PRINCIPAL */
+    .hero-banner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0e0e15;
+      margin-bottom: 2.5rem;
+      padding: 3.5rem 2rem;
+      text-align: center;
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: rgba(255, 0, 85, 0.18);
+      border: 1px solid rgba(255, 0, 85, 0.5);
+      color: #ff75a3;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      line-height: 1.18;
+    }
+
+    .hero-content p {
+      color: #d4d4d8;
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn-grad {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 18px var(--glow);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-grad:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-netlify {
+      background: var(--netlify);
+      color: #07070a;
+      border: none;
+      padding: 0.85rem 1.65rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-netlify:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* TÍTULOS DE SEÇÃO */
+    .heading-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .heading-bar h2, .heading-bar h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .heading-bar h2::before, .heading-bar h3::before {
+      content: "";
+      width: 5px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      display: inline-block;
+    }
+
+    /* FILTROS & CARDS */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip:hover, .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .event-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      background: var(--bg-surface-hover);
+    }
+
+    .card-cover {
+      height: 160px;
+      position: relative;
+      background: #181824;
+    }
+
+    .card-cover svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .badge-city {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(7, 7, 10, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-genre {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--primary);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card-content {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-content h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.1rem;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .photo-credit {
+      color: #c4b5fd;
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 0.4rem 0.9rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: var(--primary);
+    }
+
+    /* PAINEL PUBLICAÇÃO ONLINE (NETLIFY & KINGHOST) */
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .step-card {
+      background: #0b0b10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--netlify);
+      color: #07070a;
+      font-weight: 900;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card h4 {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      background: #0b0b10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .tag-ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .tag-warn {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .dns-box {
+      background: #07070a;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #38bdf8;
+      margin-top: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .ticket-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem;
+      background: #0b0b10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.85rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field input, .field select, .field textarea {
+      background: #0b0b10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .alert-ok {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: #050507;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: #ff4d88;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h2 { font-size: 1.75rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-wrapper { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE STATUS -->
+  <div class="status-strip">
+    <div class="status-indicator" id="env-status">
+      <span class="dot" id="status-dot"></span>
+      <span id="status-text">Verificando status de kenoite.com.br...</span>
+    </div>
+    <button class="publish-trigger" onclick="openTab('publicar-online')">Colocar Site Online</button>
+  </div>
+
+  <header>
+    <div class="nav-wrapper">
+      <div class="logo-box" onclick="openTab('inicio')">
+        <div class="logo-svg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <div class="logo-title">
+          <h1>Ke Noite</h1>
+          <span>kenoite.com.br • @kinnessbornfoto</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Menu Principal">
+        <button class="nav-btn active" data-tab="inicio" onclick="openTab('inicio')">Início</button>
+        <button class="nav-btn" data-tab="brasil-shows" onclick="openTab('brasil-shows')">Brasil em Shows</button>
+        <button class="nav-btn" data-tab="ingressos" onclick="openTab('ingressos')">Ingressos</button>
+        <button class="nav-btn" data-tab="redes" onclick="openTab('redes')">Redes</button>
+        <button class="nav-btn" data-tab="contato" onclick="openTab('contato')">Contato</button>
+        <button class="nav-btn" data-tab="publicar-online" onclick="openTab('publicar-online')">Publicar Online</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ABA INÍCIO -->
+    <section id="inicio" class="section-view active">
+      <div class="hero-banner">
+        <svg class="hero-bg-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="spot1" cx="25%" cy="15%" r="60%">
+              <stop offset="0%" stop-color="#ff0055" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#07070a" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="spot2" cx="75%" cy="20%" r="60%">
+              <stop offset="0%" stop-color="#7928ca" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#07070a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="420" fill="#0b0b12"/>
+          <polygon points="280,0 0,420 560,420" fill="url(#spot1)"/>
+          <polygon points="920,0 620,420 1200,420" fill="url(#spot2)"/>
+        </svg>
+
+        <div class="hero-content">
+          <span class="pill-tag">Portal Oficial • kenoite.com.br</span>
+          <h2>O Palco, a Luz e a Energia da Noite Brasileira</h2>
+          <p>Registros fotográficos exclusivos de shows, festivais, bandas e vida noturna assinados por <strong>@kinnessbornfoto</strong>.</p>
+          <div class="cta-group">
+            <button class="btn-grad" onclick="openTab('brasil-shows')">Ver Brasil em Shows</button>
+            <button class="btn-netlify" onclick="openTab('publicar-online')">Publicar kenoite.com.br</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="heading-bar">
+        <h3>Destaques em Cartaz</h3>
+      </div>
+
+      <div class="cards-grid">
+        <article class="event-card">
+          <div class="card-cover">
+            <span class="badge-city">São Paulo • SP</span>
+            <span class="badge-genre">Rock & Festival</span>
+            <svg viewBox="0 0 400 180"><rect width="400" height="180" fill="#2e0820"/><circle cx="200" cy="90" r="50" fill="#ff0055" fill-opacity="0.25"/></svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <h4>Especial Palco Principal & Bandas</h4>
+              <p class="card-desc">Cobertura completa de iluminação, performance de palco e bastidores com entrega de material em alta definição.</p>
+            </div>
+            <div class="card-bottom">
+              <span class="photo-credit">Foto: @kinnessbornfoto</span>
+              <button class="btn-sm" onclick="openTab('brasil-shows')">Detalhes</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="card-cover">
+            <span class="badge-city">Interior & Capital</span>
+            <span class="badge-genre">Vida Noturna</span>
+            <svg viewBox="0 0 400 180"><rect width="400" height="180" fill="#1a0b3b"/><circle cx="200" cy="90" r="50" fill="#7928ca" fill-opacity="0.3"/></svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <h4>Clubes, Casas de Show & DJs</h4>
+              <p class="card-desc">Acompanhe as melhores noites, lançamentos de turnês e festas temáticas movimentando o circuito.</p>
+            </div>
+            <div class="card-bottom">
+              <span class="photo-credit">Ke Noite</span>
+              <button class="btn-sm" onclick="openTab('ingressos')">Ingressos</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="card-cover">
+            <span class="badge-city">Todo o Brasil</span>
+            <span class="badge-genre">Imprensa & VIP</span>
+            <svg viewBox="0 0 400 180"><rect width="400" height="180" fill="#0b2236"/><circle cx="200" cy="90" r="50" fill="#38bdf8" fill-opacity="0.2"/></svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <h4>Credenciamento Fotográfico</h4>
+              <p class="card-desc">Ensaios promocionais para artistas, press kits e cobertura oficial para produtoras de eventos.</p>
+            </div>
+            <div class="card-bottom">
+              <span class="photo-credit">@kinnessbornfoto</span>
+              <button class="btn-sm" onclick="openTab('contato')">Agendar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. ABA BRASIL EM SHOWS -->
+    <section id="brasil-shows" class="section-view">
+      <div class="heading-bar">
+        <h2>Brasil em Shows</h2>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-chip active" onclick="filterShows('todos', this)">Todos os Eventos</button>
+        <button class="filter-chip" onclick="filterShows('rock', this)">Rock & Pop</button>
+        <button class="filter-chip" onclick="filterShows('sertanejo', this)">Sertanejo & Festivais</button>
+        <button class="filter-chip" onclick="filterShows('eletronica', this)">Eletrônica & Clubes</button>
+      </div>
+
+      <div class="cards-grid" id="shows-container">
+        <article class="event-card" data-cat="rock">
+          <div class="card-cover">
+            <span class="badge-city">São Paulo • SP</span>
+            <span class="badge-genre">Rock & Pop</span>
+            <svg viewBox="0 0 400 180"><rect width="400" height="180" fill="#29091f"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ff6699" font-weight="800" font-size="20">ARENA ROCK NIGHT</text></svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <h4>Especial Bandas Nacionais</h4>
+              <p class="card-desc">Noite dedicada aos grandes clássicos e novas bandas da cena independente com cobertura fotográfica.</p>
+            </div>
+            <div class="card-bottom">
+              <span class="photo-credit">@kinnessbornfoto</span>
+              <button class="btn-sm" onclick="openTab('ingressos')">Ver Ingressos</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-card" data-cat="sertanejo">
+          <div class="card-cover">
+            <span class="badge-city">Interior • SP</span>
+            <span class="badge-genre">Festival</span>
+            <svg viewBox="0 0 400 180"><rect width="400" height="180" fill="#1b0d38"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#c084fc" font-weight="800" font-size="20">CIRCUITO FESTIVAIS</text></svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <h4>Rodeios & Mega Palcos</h4>
+              <p class="card-desc">Acompanhe os registros exclusivos de palco, camarins e público nos maiores festivais do interior paulista.</p>
+            </div>
+            <div class="card-bottom">
+              <span class="photo-credit">@kinnessbornfoto</span>
+              <button class="btn-sm" onclick="openTab('ingressos')">Ver Ingressos</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-card" data-cat="eletronica">
+          <div class="card-cover">
+            <span class="badge-city">Jundiaí & Campinas</span>
+            <span class="badge-genre">Eletrônica</span>
+            <svg viewBox="0 0 400 180"><rect width="400" height="180" fill="#0b2239"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#38bdf8" font-weight="800" font-size="20">SUNSET & CLUB SESSION</text></svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <h4>Noite Eletrônica & Open Air</h4>
+              <p class="card-desc">DJs convidados, estrutura visual de LED e cobertura fotográfica oficial Ke Noite.</p>
+            </div>
+            <div class="card-bottom">
+              <span class="photo-credit">@kinnessbornfoto</span>
+              <button class="btn-sm" onclick="openTab('ingressos')">Ver Ingressos</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. ABA INGRESSOS -->
+    <section id="ingressos" class="section-view">
+      <div class="heading-bar">
+        <h2>Ingressos & Listas VIP</h2>
+      </div>
+
+      <div class="panel-box">
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Garanta seu acesso aos eventos divulgados no portal <strong>kenoite.com.br</strong> ou solicite inclusão em listas promocionais de produtores parceiros.</p>
+
+        <div class="ticket-row">
+          <div>
+            <h4>Pista / Lote Promocional</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Acesso geral aos shows e festivais selecionados.</p>
+          </div>
+          <button class="btn-grad" onclick="openTab('contato')">Solicitar Link Oficial</button>
+        </div>
+
+        <div class="ticket-row">
+          <div>
+            <h4>Área VIP & Camarotes</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Visão privilegiada do palco, bares exclusivos e acesso diferenciado.</p>
+          </div>
+          <button class="btn-grad" onclick="openTab('contato')">Consultar Camarote</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABA REDES -->
+    <section id="redes" class="section-view">
+      <div class="heading-bar">
+        <h2>Redes Sociais & Portfólio</h2>
+      </div>
+
+      <div class="cards-grid">
+        <div class="panel-box" style="margin-bottom: 0;">
+          <h3 style="margin-bottom: 0.5rem;">Instagram Oficial de Fotografia</h3>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.25rem;">Veja os álbuns recentes de shows, retratos de palco, bastidores e reels exclusivos no perfil <strong>@kinnessbornfoto</strong>.</p>
+          <a href="https://www.instagram.com/kinnessbornfoto" target="_blank" rel="noopener noreferrer" class="btn-grad">Seguir @kinnessbornfoto</a>
+        </div>
+
+        <div class="panel-box" style="margin-bottom: 0;">
+          <h3 style="margin-bottom: 0.5rem;">Portal Oficial Ke Noite</h3>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.25rem;">Acompanhe a agenda cultural, lançamentos musicais e coberturas oficiais diretamente em <strong>kenoite.com.br</strong>.</p>
+          <a href="https://www.kenoite.com.br" target="_blank" rel="noopener noreferrer" class="btn-glass">Abrir kenoite.com.br</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ABA CONTATO -->
+    <section id="contato" class="section-view">
+      <div class="heading-bar">
+        <h2>Contato & Coberturas</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="panel-box" style="margin-bottom: 0;">
+          <form name="contato-kenoite" method="POST" data-netlify="true" onsubmit="submitForm(event)">
+            <input type="hidden" name="form-name" value="contato-kenoite">
+            <div class="field">
+              <label for="nome">Nome / Banda / Produtora</label>
+              <input type="text" id="nome" name="nome" placeholder="Digite seu nome ou empresa" required>
+            </div>
+
+            <div class="field">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto">
+                <option value="cobertura">Contratar Cobertura Fotográfica (@kinnessbornfoto)</option>
+                <option value="divulgacao">Divulgar Show / Evento em kenoite.com.br</option>
+                <option value="ingressos">Dúvidas sobre Ingressos / Listas</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="contato-info">WhatsApp ou E-mail</label>
+              <input type="text" id="contato-info" name="contato" placeholder="(11) 99999-9999 ou seu@email.com" required>
+            </div>
+
+            <div class="field">
+              <label for="msg">Mensagem</label>
+              <textarea id="msg" name="mensagem" rows="4" placeholder="Informe data, cidade e detalhes do evento..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-grad">Enviar Solicitação</button>
+            <div id="msg-ok" class="alert-ok">Solicitação registrada! Para resposta imediata, envie uma DM no Instagram para <strong>@kinnessbornfoto</strong>.</div>
+          </form>
+        </div>
+
+        <div class="panel-box" style="margin-bottom: 0;">
+          <h3 style="margin-bottom: 0.75rem;">Atendimento Direto</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Cobertura fotográfica profissional para casas de show, festivais, bandas e artistas.</p>
+          <ul style="list-style: none; color: #d4d4d8; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.65rem;">
+            <li><strong>Site Oficial:</strong> kenoite.com.br</li>
+            <li><strong>Fotografia:</strong> <a href="https://www.instagram.com/kinnessbornfoto" target="_blank" rel="noopener noreferrer" style="color: #ff4d88;">@kinnessbornfoto</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABA PUBLICAR ONLINE (kenoite.com.br) -->
+    <section id="publicar-online" class="section-view">
+      <div class="heading-bar">
+        <h2>Publicar kenoite.com.br Online</h2>
+      </div>
+
+      <div class="panel-box">
+        <div class="checklist-item">
+          <span><strong>Status de Execução:</strong> <span id="diag-protocol">Verificando...</span></span>
+          <span id="diag-badge" class="tag-warn">Local</span>
+        </div>
+
+        <div class="checklist-item">
+          <span><strong>Domínio Configurado:</strong> <code>www.kenoite.com.br</code> (Arquivo <code>index.html</code> + <code>kenoite-com-br.zip</code>)</span>
+          <span class="tag-ok">Pronto para Deploy</span>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div>
+              <span class="step-num">1</span>
+              <h4>Publicação Rápida via Netlify</h4>
+              <p>Arraste o arquivo <code>kenoite-com-br.zip</code> diretamente para o <strong>Netlify Drop</strong> para colocar o site online com HTTPS gratuito em segundos.</p>
+            </div>
+            <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="btn-netlify" style="text-align: center;">Abrir Netlify Drop</a>
+          </div>
+
+          <div class="step-card">
+            <div>
+              <span class="step-num">2</span>
+              <h4>Apontar Domínio kenoite.com.br</h4>
+              <p>No painel do Netlify, acesse <strong>Domain management &gt; Add custom domain</strong>, digite <code>kenoite.com.br</code> e configure o DNS na KingHost:</p>
+              <div class="dns-box">
+                Tipo A: @ &rarr; 75.2.60.5<br>
+                CNAME: www &rarr; [seu-site].netlify.app
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div>
+              <span class="step-num">3</span>
+              <h4>Upload Direto na KingHost</h4>
+              <p>Se preferir hospedar direto na KingHost, envie apenas o arquivo <code>index.html</code> para dentro da pasta <code>www</code> ou <code>public_html</code>.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button class="btn-glass" style="flex: 1;" onclick="downloadCleanIndex()">Baixar index.html</button>
+              <a href="https://www.kenoite.com.br" target="_blank" rel="noopener noreferrer" class="btn-grad" style="flex: 1; text-align: center;">Testar Site</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>Ke Noite</strong> (<a href="https://www.kenoite.com.br" target="_blank" rel="noopener noreferrer">kenoite.com.br</a>) — Todos os direitos reservados.</p>
+    <p style="margin-top: 0.35rem;">Fotografia Oficial & Direção Visual: <a href="https://www.instagram.com/kinnessbornfoto" target="_blank" rel="noopener noreferrer">@kinnessbornfoto</a></p>
+  </footer>
+
+  <script>
+    function openTab(tabName) {
+      document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(tabName);
+      if (target) target.classList.add('active');
+
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterShows(category, btnElement) {
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      document.querySelectorAll('#shows-container .event-card').forEach(card => {
+        if (category === 'todos' || card.getAttribute('data-cat') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('msg-ok').style.display = 'block';
+    }
+
+    function checkHostingStatus() {
+      const protocol = window.location.protocol;
+      const host = window.location.hostname;
+      const dot = document.getElementById('status-dot');
+      const statusText = document.getElementById('status-text');
+      const diagProtocol = document.getElementById('diag-protocol');
+      const diagBadge = document.getElementById('diag-badge');
+
+      if (protocol === 'http:' || protocol === 'https:') {
+        dot.classList.remove('offline');
+        statusText.textContent = `Site Online em: ${host || 'kenoite.com.br'}`;
+        diagProtocol.textContent = `Publicado na web (${protocol}//${host})`;
+        diagBadge.textContent = 'Online';
+        diagBadge.className = 'tag-ok';
+      } else {
+        dot.classList.add('offline');
+        statusText.textContent = 'Modo Local (Pronto para publicar em kenoite.com.br)';
+        diagProtocol.textContent = 'Arquivo aberto localmente no dispositivo (file://)';
+        diagBadge.textContent = 'Local';
+        diagBadge.className = 'tag-warn';
+      }
+    }
+
+    function downloadCleanIndex() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('DOMContentLoaded', checkHostingStatus);
+  </script>
+</body>
+</html>
